@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_7706de0d186a1d72d359b6721ec8c0d4 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdn.jsdelivr.net/npm/leaflet-ant-path@1.1.2/dist/leaflet-ant-path.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet.fullscreen@3.0.0/Control.FullScreen.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.fullscreen@3.0.0/Control.FullScreen.css"/>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet-minimap/3.6.1/Control.MiniMap.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet-minimap/3.6.1/Control.MiniMap.css"/>
+    <script src="https://cdn.jsdelivr.net/gh/ardhi/Leaflet.MousePosition/src/L.Control.MousePosition.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ardhi/Leaflet.MousePosition/src/L.Control.MousePosition.min.css"/>
+</head>
+<body>
+    
+    
+    <div style="
+        position: fixed;
+        top: 10px; right: 10px;
+        z-index: 1000;
+        background: white;
+        padding: 15px;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        font-family: Arial, sans-serif;
+        min-width: 220px;
+        border-left: 5px solid #9B59B6;
+    ">
+        <h3 style="margin:0 0 8px 0; color:#9B59B6">
+            🌀 DisasterMind AI
+        </h3>
+        <div style="font-size:13px">
+            <b>Disaster:</b> TYPHOON<br>
+            <b>Risk Level:</b> <span style="color:red; font-weight:bold">High</span><br>
+            <hr style="margin:8px 0">
+            <b>🏁 Destination:</b><br>
+            <span style="color:green">Safe Zone (35.58, 139.35)</span><br>
+            <b>📏 Distance:</b> 29.31 km<br>
+            <b>🚗 Drive:</b> ~29 min<br>
+            <b>🚶 Walk:</b> ~351 min<br>
+            <b>⛰️ Safe Elevation:</b> 135m<br>
+            <hr style="margin:8px 0">
+            <small style="color:gray">
+                Route via straight line fallback<br>
+                Generated: 2026-06-13 01:45
+            </small>
+        </div>
+    </div>
+    
+    
+    <div style="
+        position: fixed;
+        bottom: 30px; left: 10px;
+        z-index: 1000;
+        background: white;
+        padding: 12px;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        font-family: Arial; font-size: 12px;
+    ">
+        <b>Legend</b><br>
+        <span style="color:red">●</span> Disaster Zone<br>
+        <span style="color:green">●</span> Safe Zone<br>
+        <span style="color:#00CC44">━</span> Escape Route<br>
+        <span style="color:#9B59B6">○</span> Danger Radius
+    </div>
+    
+    
+            <div class="folium-map" id="map_7706de0d186a1d72d359b6721ec8c0d4" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_7706de0d186a1d72d359b6721ec8c0d4 = L.map(
+                "map_7706de0d186a1d72d359b6721ec8c0d4",
+                {
+                    center: [35.6262, 139.50029999999998],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 10,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_bf0cca954303cc2b655442e454cb2f4f = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_bf0cca954303cc2b655442e454cb2f4f.addTo(map_7706de0d186a1d72d359b6721ec8c0d4);
+        
+    
+            var tile_layer_13a741e22df743dc51f11ba91a66c06b = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Tiles \u0026copy; Esri \u0026mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_13a741e22df743dc51f11ba91a66c06b.addTo(map_7706de0d186a1d72d359b6721ec8c0d4);
+        
+    
+            var tile_layer_e18d5964079d4ecfa67bd80aac426c8f = L.tileLayer(
+                "https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Map data: \u0026copy; OpenStreetMap contributors, SRTM | Map style: \u0026copy; OpenTopoMap",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_e18d5964079d4ecfa67bd80aac426c8f.addTo(map_7706de0d186a1d72d359b6721ec8c0d4);
+        
+    
+            var tile_layer_971f9944a18614d7b4c22db37f5a6777 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_971f9944a18614d7b4c22db37f5a6777.addTo(map_7706de0d186a1d72d359b6721ec8c0d4);
+        
+    
+            var marker_4ea1f9ca30a893478442a57541321194 = L.marker(
+                [35.6762, 139.6503],
+                {
+}
+            ).addTo(map_7706de0d186a1d72d359b6721ec8c0d4);
+        
+    
+            var icon_1f8e584b26991535e9b5662543505872 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "exclamation-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ef6583c45f361856eaae45b64215ea18 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_bfa0a09f959d923be0a414224e8dcc7c = $(`<div id="html_bfa0a09f959d923be0a414224e8dcc7c" style="width: 100.0%; height: 100.0%;">             <div style='font-family:Arial; min-width:200px'>                 <h4 style='color:#9B59B6; margin:0'>🌀 TYPHOON ZONE</h4>                 <hr style='margin:5px 0'>                 <b>Risk Level:</b> <span style='color:red'>High</span><br>                 <b>Location:</b> 35.6762°, 139.6503°<br>                 <b>Elevation:</b> 41m<br>                 <small style='color:gray'>DisasterMind AI</small>             </div>             </div>`)[0];
+                popup_ef6583c45f361856eaae45b64215ea18.setContent(html_bfa0a09f959d923be0a414224e8dcc7c);
+            
+        
+
+        marker_4ea1f9ca30a893478442a57541321194.bindPopup(popup_ef6583c45f361856eaae45b64215ea18)
+        ;
+
+        
+    
+    
+            marker_4ea1f9ca30a893478442a57541321194.bindTooltip(
+                `<div>
+                     TYPHOON Zone — High Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_4ea1f9ca30a893478442a57541321194.setIcon(icon_1f8e584b26991535e9b5662543505872);
+            
+    
+            var circle_b486bfd757206534efee9cd6cb8d5d9a = L.circle(
+                [35.6762, 139.6503],
+                {"bubblingMouseEvents": true, "color": "#9B59B6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#9B59B6", "fillOpacity": 0.15, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5000, "stroke": true, "weight": 2}
+            ).addTo(map_7706de0d186a1d72d359b6721ec8c0d4);
+        
+    
+            circle_b486bfd757206534efee9cd6cb8d5d9a.bindTooltip(
+                `<div>
+                     Danger Zone (High)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var feature_group_78aea5f58e29b2da7807353ee078b510 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_9257c2f8d7216cf91712565efb428d42 = L.marker(
+                [35.5762, 139.35029999999998],
+                {
+}
+            ).addTo(feature_group_78aea5f58e29b2da7807353ee078b510);
+        
+    
+            var icon_87514e2ac2ea0828ec6d7c38e968ebed = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_863ccef2474818956994bdccddf79881 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_24e9b6e3b440bdbeac1cdbc2fb749572 = $(`<div id="html_24e9b6e3b440bdbeac1cdbc2fb749572" style="width: 100.0%; height: 100.0%;">         <div style='font-family:Arial; min-width:220px'>             <h4 style='color:green; margin:0'>⭐ BEST ROUTE — Safe Zone (35.58, 139.35)</h4>             <hr style='margin:5px 0'>             <b>Type:</b> high_ground<br>             <b>Distance:</b> 29.31 km<br>             <b>Elevation:</b> 135m<br>             <b>Safety Score:</b> 13.0/20<br>             <b style='color:green'>✅ RECOMMENDED DESTINATION</b>         </div>         </div>`)[0];
+                popup_863ccef2474818956994bdccddf79881.setContent(html_24e9b6e3b440bdbeac1cdbc2fb749572);
+            
+        
+
+        marker_9257c2f8d7216cf91712565efb428d42.bindPopup(popup_863ccef2474818956994bdccddf79881)
+        ;
+
+        
+    
+    
+            marker_9257c2f8d7216cf91712565efb428d42.bindTooltip(
+                `<div>
+                     ⭐ Safe Zone (35.58, 139.35) — 29.31km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_9257c2f8d7216cf91712565efb428d42.setIcon(icon_87514e2ac2ea0828ec6d7c38e968ebed);
+            
+    
+            var marker_9f6e53a3463bc76c4935fb0ea2890162 = L.marker(
+                [35.6762, 139.35029999999998],
+                {
+}
+            ).addTo(feature_group_78aea5f58e29b2da7807353ee078b510);
+        
+    
+            var icon_0f24c9eb23fdc2bf205ce9c0734193d9 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "lightgreen",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_948f3f6ac30cbc1c9a1d4ff3654eca01 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_81a868439359922bd98757df174f88b7 = $(`<div id="html_81a868439359922bd98757df174f88b7" style="width: 100.0%; height: 100.0%;">         <div style='font-family:Arial; min-width:220px'>             <h4 style='color:green; margin:0'>Safe Zone (35.68, 139.35)</h4>             <hr style='margin:5px 0'>             <b>Type:</b> high_ground<br>             <b>Distance:</b> 27.1 km<br>             <b>Elevation:</b> 127m<br>             <b>Safety Score:</b> 13.0/20<br>                      </div>         </div>`)[0];
+                popup_948f3f6ac30cbc1c9a1d4ff3654eca01.setContent(html_81a868439359922bd98757df174f88b7);
+            
+        
+
+        marker_9f6e53a3463bc76c4935fb0ea2890162.bindPopup(popup_948f3f6ac30cbc1c9a1d4ff3654eca01)
+        ;
+
+        
+    
+    
+            marker_9f6e53a3463bc76c4935fb0ea2890162.bindTooltip(
+                `<div>
+                     Safe Zone (35.68, 139.35) — 27.1km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_9f6e53a3463bc76c4935fb0ea2890162.setIcon(icon_0f24c9eb23fdc2bf205ce9c0734193d9);
+            
+    
+            var marker_9c9870e76276020c687aaee43c4e5890 = L.marker(
+                [35.7762, 139.35029999999998],
+                {
+}
+            ).addTo(feature_group_78aea5f58e29b2da7807353ee078b510);
+        
+    
+            var icon_11a0f42f36ee484576801309c01be5ae = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "lightgreen",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_9f187172db39aa8795f45ef928c31d50 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_89159d7d9bc5b207720e0c1019028de4 = $(`<div id="html_89159d7d9bc5b207720e0c1019028de4" style="width: 100.0%; height: 100.0%;">         <div style='font-family:Arial; min-width:220px'>             <h4 style='color:green; margin:0'>Safe Zone (35.78, 139.35)</h4>             <hr style='margin:5px 0'>             <b>Type:</b> high_ground<br>             <b>Distance:</b> 29.27 km<br>             <b>Elevation:</b> 156m<br>             <b>Safety Score:</b> 13.0/20<br>                      </div>         </div>`)[0];
+                popup_9f187172db39aa8795f45ef928c31d50.setContent(html_89159d7d9bc5b207720e0c1019028de4);
+            
+        
+
+        marker_9c9870e76276020c687aaee43c4e5890.bindPopup(popup_9f187172db39aa8795f45ef928c31d50)
+        ;
+
+        
+    
+    
+            marker_9c9870e76276020c687aaee43c4e5890.bindTooltip(
+                `<div>
+                     Safe Zone (35.78, 139.35) — 29.27km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_9c9870e76276020c687aaee43c4e5890.setIcon(icon_11a0f42f36ee484576801309c01be5ae);
+            
+    
+            var marker_d1b20a69e131d300548eb8ead4cc6b57 = L.marker(
+                [35.1762, 139.85029999999998],
+                {
+}
+            ).addTo(feature_group_78aea5f58e29b2da7807353ee078b510);
+        
+    
+            var icon_1293cd73ce280dabd05cb16177b2e946 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "lightgreen",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0d37b900805f71675ca28345ba987ed7 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_20e18a59f9542c42119a46023d6162d4 = $(`<div id="html_20e18a59f9542c42119a46023d6162d4" style="width: 100.0%; height: 100.0%;">         <div style='font-family:Arial; min-width:220px'>             <h4 style='color:green; margin:0'>Safe Zone (35.18, 139.85)</h4>             <hr style='margin:5px 0'>             <b>Type:</b> high_ground<br>             <b>Distance:</b> 58.48 km<br>             <b>Elevation:</b> 139m<br>             <b>Safety Score:</b> 11.0/20<br>                      </div>         </div>`)[0];
+                popup_0d37b900805f71675ca28345ba987ed7.setContent(html_20e18a59f9542c42119a46023d6162d4);
+            
+        
+
+        marker_d1b20a69e131d300548eb8ead4cc6b57.bindPopup(popup_0d37b900805f71675ca28345ba987ed7)
+        ;
+
+        
+    
+    
+            marker_d1b20a69e131d300548eb8ead4cc6b57.bindTooltip(
+                `<div>
+                     Safe Zone (35.18, 139.85) — 58.48km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_d1b20a69e131d300548eb8ead4cc6b57.setIcon(icon_1293cd73ce280dabd05cb16177b2e946);
+            
+    
+            var marker_1d7917e80181d6265649238d65d59d4f = L.marker(
+                [35.1762, 139.9503],
+                {
+}
+            ).addTo(feature_group_78aea5f58e29b2da7807353ee078b510);
+        
+    
+            var icon_c9e98d68cc3b836d3dbcb30c24784653 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "lightgreen",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_463d8301a64651ba8e12c5ee764ffa39 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_cc8c8fe6c740c854d16ad98c7f7ac32e = $(`<div id="html_cc8c8fe6c740c854d16ad98c7f7ac32e" style="width: 100.0%; height: 100.0%;">         <div style='font-family:Arial; min-width:220px'>             <h4 style='color:green; margin:0'>Safe Zone (35.18, 139.95)</h4>             <hr style='margin:5px 0'>             <b>Type:</b> high_ground<br>             <b>Distance:</b> 61.89 km<br>             <b>Elevation:</b> 176m<br>             <b>Safety Score:</b> 11.0/20<br>                      </div>         </div>`)[0];
+                popup_463d8301a64651ba8e12c5ee764ffa39.setContent(html_cc8c8fe6c740c854d16ad98c7f7ac32e);
+            
+        
+
+        marker_1d7917e80181d6265649238d65d59d4f.bindPopup(popup_463d8301a64651ba8e12c5ee764ffa39)
+        ;
+
+        
+    
+    
+            marker_1d7917e80181d6265649238d65d59d4f.bindTooltip(
+                `<div>
+                     Safe Zone (35.18, 139.95) — 61.89km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_1d7917e80181d6265649238d65d59d4f.setIcon(icon_c9e98d68cc3b836d3dbcb30c24784653);
+            
+    
+            var marker_db526829a91359a7129df8e7ac793031 = L.marker(
+                [35.1762, 140.0503],
+                {
+}
+            ).addTo(feature_group_78aea5f58e29b2da7807353ee078b510);
+        
+    
+            var icon_b9b2667e8f90de77cfdf3f59940bb4e3 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "lightgreen",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_65cee2745bd10aa0e916e8a3973c5f60 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_075b8ece0ee3789a4f37aec1ab46f82e = $(`<div id="html_075b8ece0ee3789a4f37aec1ab46f82e" style="width: 100.0%; height: 100.0%;">         <div style='font-family:Arial; min-width:220px'>             <h4 style='color:green; margin:0'>Safe Zone (35.18, 140.05)</h4>             <hr style='margin:5px 0'>             <b>Type:</b> high_ground<br>             <b>Distance:</b> 66.37 km<br>             <b>Elevation:</b> 224m<br>             <b>Safety Score:</b> 11.0/20<br>                      </div>         </div>`)[0];
+                popup_65cee2745bd10aa0e916e8a3973c5f60.setContent(html_075b8ece0ee3789a4f37aec1ab46f82e);
+            
+        
+
+        marker_db526829a91359a7129df8e7ac793031.bindPopup(popup_65cee2745bd10aa0e916e8a3973c5f60)
+        ;
+
+        
+    
+    
+            marker_db526829a91359a7129df8e7ac793031.bindTooltip(
+                `<div>
+                     Safe Zone (35.18, 140.05) — 66.37km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_db526829a91359a7129df8e7ac793031.setIcon(icon_b9b2667e8f90de77cfdf3f59940bb4e3);
+            
+    
+            var marker_05110461213038c7565a2e167952238d = L.marker(
+                [35.1762, 140.1503],
+                {
+}
+            ).addTo(feature_group_78aea5f58e29b2da7807353ee078b510);
+        
+    
+            var icon_91b316f01eacc657afbbd5f73948861e = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "lightgreen",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_2eb6dcb649c7a27f7a5432e2f8292e2a = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_7d3237924712fa0bfa76c46bc25e9fe5 = $(`<div id="html_7d3237924712fa0bfa76c46bc25e9fe5" style="width: 100.0%; height: 100.0%;">         <div style='font-family:Arial; min-width:220px'>             <h4 style='color:green; margin:0'>Safe Zone (35.18, 140.15)</h4>             <hr style='margin:5px 0'>             <b>Type:</b> high_ground<br>             <b>Distance:</b> 71.72 km<br>             <b>Elevation:</b> 254m<br>             <b>Safety Score:</b> 11.0/20<br>                      </div>         </div>`)[0];
+                popup_2eb6dcb649c7a27f7a5432e2f8292e2a.setContent(html_7d3237924712fa0bfa76c46bc25e9fe5);
+            
+        
+
+        marker_05110461213038c7565a2e167952238d.bindPopup(popup_2eb6dcb649c7a27f7a5432e2f8292e2a)
+        ;
+
+        
+    
+    
+            marker_05110461213038c7565a2e167952238d.bindTooltip(
+                `<div>
+                     Safe Zone (35.18, 140.15) — 71.72km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_05110461213038c7565a2e167952238d.setIcon(icon_91b316f01eacc657afbbd5f73948861e);
+            
+    
+            var marker_72c6e8440e4b7fe9501cd41f2e0dc751 = L.marker(
+                [35.2762, 139.9503],
+                {
+}
+            ).addTo(feature_group_78aea5f58e29b2da7807353ee078b510);
+        
+    
+            var icon_e97a6be68248c6e7dd9e817be48a421b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "lightgreen",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_cd350568b802df91ef5e38ef344e8486 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_3bab75f96ee72c97350998bb4cf7a3be = $(`<div id="html_3bab75f96ee72c97350998bb4cf7a3be" style="width: 100.0%; height: 100.0%;">         <div style='font-family:Arial; min-width:220px'>             <h4 style='color:green; margin:0'>Safe Zone (35.28, 139.95)</h4>             <hr style='margin:5px 0'>             <b>Type:</b> high_ground<br>             <b>Distance:</b> 52.12 km<br>             <b>Elevation:</b> 123m<br>             <b>Safety Score:</b> 11.0/20<br>                      </div>         </div>`)[0];
+                popup_cd350568b802df91ef5e38ef344e8486.setContent(html_3bab75f96ee72c97350998bb4cf7a3be);
+            
+        
+
+        marker_72c6e8440e4b7fe9501cd41f2e0dc751.bindPopup(popup_cd350568b802df91ef5e38ef344e8486)
+        ;
+
+        
+    
+    
+            marker_72c6e8440e4b7fe9501cd41f2e0dc751.bindTooltip(
+                `<div>
+                     Safe Zone (35.28, 139.95) — 52.12km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_72c6e8440e4b7fe9501cd41f2e0dc751.setIcon(icon_e97a6be68248c6e7dd9e817be48a421b);
+            
+    
+            var marker_5cc250471c3e1fd065f4cdcd29e6c558 = L.marker(
+                [35.2762, 140.0503],
+                {
+}
+            ).addTo(feature_group_78aea5f58e29b2da7807353ee078b510);
+        
+    
+            var icon_d4eed0c69e46e75e09d8a9302c1d949a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "lightgreen",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f124307d1fb2379c2f14d28b8537e93d = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_035a38528fcb7e6f040a843014fc9393 = $(`<div id="html_035a38528fcb7e6f040a843014fc9393" style="width: 100.0%; height: 100.0%;">         <div style='font-family:Arial; min-width:220px'>             <h4 style='color:green; margin:0'>Safe Zone (35.28, 140.05)</h4>             <hr style='margin:5px 0'>             <b>Type:</b> high_ground<br>             <b>Distance:</b> 57.36 km<br>             <b>Elevation:</b> 100m<br>             <b>Safety Score:</b> 11.0/20<br>                      </div>         </div>`)[0];
+                popup_f124307d1fb2379c2f14d28b8537e93d.setContent(html_035a38528fcb7e6f040a843014fc9393);
+            
+        
+
+        marker_5cc250471c3e1fd065f4cdcd29e6c558.bindPopup(popup_f124307d1fb2379c2f14d28b8537e93d)
+        ;
+
+        
+    
+    
+            marker_5cc250471c3e1fd065f4cdcd29e6c558.bindTooltip(
+                `<div>
+                     Safe Zone (35.28, 140.05) — 57.36km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_5cc250471c3e1fd065f4cdcd29e6c558.setIcon(icon_d4eed0c69e46e75e09d8a9302c1d949a);
+            
+    
+            var marker_a1f97b155b56cb67e9ed7f65d0ed5de9 = L.marker(
+                [35.376200000000004, 139.1503],
+                {
+}
+            ).addTo(feature_group_78aea5f58e29b2da7807353ee078b510);
+        
+    
+            var icon_17e880666fbe2649b6297168dcae9520 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "lightgreen",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a323617898f30481309d79d0ddd4e2b3 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_5ce94d0ff2f7b710be4693b50a17da02 = $(`<div id="html_5ce94d0ff2f7b710be4693b50a17da02" style="width: 100.0%; height: 100.0%;">         <div style='font-family:Arial; min-width:220px'>             <h4 style='color:green; margin:0'>Safe Zone (35.38, 139.15)</h4>             <hr style='margin:5px 0'>             <b>Type:</b> high_ground<br>             <b>Distance:</b> 56.22 km<br>             <b>Elevation:</b> 265m<br>             <b>Safety Score:</b> 11.0/20<br>                      </div>         </div>`)[0];
+                popup_a323617898f30481309d79d0ddd4e2b3.setContent(html_5ce94d0ff2f7b710be4693b50a17da02);
+            
+        
+
+        marker_a1f97b155b56cb67e9ed7f65d0ed5de9.bindPopup(popup_a323617898f30481309d79d0ddd4e2b3)
+        ;
+
+        
+    
+    
+            marker_a1f97b155b56cb67e9ed7f65d0ed5de9.bindTooltip(
+                `<div>
+                     Safe Zone (35.38, 139.15) — 56.22km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_a1f97b155b56cb67e9ed7f65d0ed5de9.setIcon(icon_17e880666fbe2649b6297168dcae9520);
+            
+    
+            feature_group_78aea5f58e29b2da7807353ee078b510.addTo(map_7706de0d186a1d72d359b6721ec8c0d4);
+        
+    
+            var feature_group_9a3b282ce36558df9d7a760e427a97ac = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var poly_line_edca415a0f95e656b5ca6cc3af80ff7a = L.polyline(
+                [[35.6762, 139.6503], [35.6662, 139.6203], [35.6562, 139.59029999999998], [35.6462, 139.56029999999998], [35.6362, 139.53029999999998], [35.6262, 139.50029999999998], [35.6162, 139.47029999999998], [35.6062, 139.44029999999998], [35.5962, 139.41029999999998], [35.5862, 139.38029999999998], [35.5762, 139.35029999999998]],
+                {"bubblingMouseEvents": true, "color": "#00CC44", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#00CC44", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.9, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(feature_group_9a3b282ce36558df9d7a760e427a97ac);
+        
+    
+            poly_line_edca415a0f95e656b5ca6cc3af80ff7a.bindTooltip(
+                `<div>
+                     Escape Route — 29.31 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_14fd70fd2126835dfb0427459b47cade = L.polyline.antPath(
+              [[35.6762, 139.6503], [35.6662, 139.6203], [35.6562, 139.59029999999998], [35.6462, 139.56029999999998], [35.6362, 139.53029999999998], [35.6262, 139.50029999999998], [35.6162, 139.47029999999998], [35.6062, 139.44029999999998], [35.5962, 139.41029999999998], [35.5862, 139.38029999999998], [35.5762, 139.35029999999998]],
+              {
+  "stroke": true,
+  "color": "#00CC44",
+  "weight": 4,
+  "opacity": 0.7,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#00CC44",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_9a3b282ce36558df9d7a760e427a97ac);
+        
+    
+            feature_group_9a3b282ce36558df9d7a760e427a97ac.addTo(map_7706de0d186a1d72d359b6721ec8c0d4);
+        
+    
+            var feature_group_60d7a63470515da37f0bb69eb41e658f = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_77aad533441481f954772c1ee6b615fa = L.circleMarker(
+                [35.6662, 139.6203],
+                {"bubblingMouseEvents": true, "color": "#00CC44", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "white", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_60d7a63470515da37f0bb69eb41e658f);
+        
+    
+            circle_marker_77aad533441481f954772c1ee6b615fa.bindTooltip(
+                `<div>
+                     Waypoint 2
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9a7b7a576837966d6d56b6264439feba = L.circleMarker(
+                [35.6562, 139.59029999999998],
+                {"bubblingMouseEvents": true, "color": "#00CC44", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "white", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_60d7a63470515da37f0bb69eb41e658f);
+        
+    
+            circle_marker_9a7b7a576837966d6d56b6264439feba.bindTooltip(
+                `<div>
+                     Waypoint 3
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_92507ca63ea07e301944d66ee68e44d0 = L.circleMarker(
+                [35.6462, 139.56029999999998],
+                {"bubblingMouseEvents": true, "color": "#00CC44", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "white", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_60d7a63470515da37f0bb69eb41e658f);
+        
+    
+            circle_marker_92507ca63ea07e301944d66ee68e44d0.bindTooltip(
+                `<div>
+                     Waypoint 4
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_db6bc865a1a7d5af6a88bef9dc508851 = L.circleMarker(
+                [35.6362, 139.53029999999998],
+                {"bubblingMouseEvents": true, "color": "#00CC44", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "white", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_60d7a63470515da37f0bb69eb41e658f);
+        
+    
+            circle_marker_db6bc865a1a7d5af6a88bef9dc508851.bindTooltip(
+                `<div>
+                     Waypoint 5
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5de32626af26a0d7125491c812b3ff53 = L.circleMarker(
+                [35.6262, 139.50029999999998],
+                {"bubblingMouseEvents": true, "color": "#00CC44", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "white", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_60d7a63470515da37f0bb69eb41e658f);
+        
+    
+            circle_marker_5de32626af26a0d7125491c812b3ff53.bindTooltip(
+                `<div>
+                     Waypoint 6
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3becb33bd4977b98d53c71f1a8085194 = L.circleMarker(
+                [35.6162, 139.47029999999998],
+                {"bubblingMouseEvents": true, "color": "#00CC44", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "white", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_60d7a63470515da37f0bb69eb41e658f);
+        
+    
+            circle_marker_3becb33bd4977b98d53c71f1a8085194.bindTooltip(
+                `<div>
+                     Waypoint 7
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_dc1c9ceb0d9c0d1c7348a181b41f3c52 = L.circleMarker(
+                [35.6062, 139.44029999999998],
+                {"bubblingMouseEvents": true, "color": "#00CC44", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "white", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_60d7a63470515da37f0bb69eb41e658f);
+        
+    
+            circle_marker_dc1c9ceb0d9c0d1c7348a181b41f3c52.bindTooltip(
+                `<div>
+                     Waypoint 8
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6bc6334837f0beb6a09e4b310dfd22e8 = L.circleMarker(
+                [35.5962, 139.41029999999998],
+                {"bubblingMouseEvents": true, "color": "#00CC44", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "white", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_60d7a63470515da37f0bb69eb41e658f);
+        
+    
+            circle_marker_6bc6334837f0beb6a09e4b310dfd22e8.bindTooltip(
+                `<div>
+                     Waypoint 9
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5c9720413f635a1c4303eb90af62ddde = L.circleMarker(
+                [35.5862, 139.38029999999998],
+                {"bubblingMouseEvents": true, "color": "#00CC44", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "white", "fillOpacity": 1.0, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_60d7a63470515da37f0bb69eb41e658f);
+        
+    
+            circle_marker_5c9720413f635a1c4303eb90af62ddde.bindTooltip(
+                `<div>
+                     Waypoint 10
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_60d7a63470515da37f0bb69eb41e658f.addTo(map_7706de0d186a1d72d359b6721ec8c0d4);
+        
+    
+            var layer_control_0f53ea0f7971481a95bf722b4685c7a9_layers = {
+                base_layers : {
+                    "openstreetmap" : tile_layer_bf0cca954303cc2b655442e454cb2f4f,
+                    "\ud83d\udef0\ufe0f Satellite" : tile_layer_13a741e22df743dc51f11ba91a66c06b,
+                    "\u26f0\ufe0f Terrain" : tile_layer_e18d5964079d4ecfa67bd80aac426c8f,
+                    "\ud83d\uddfa\ufe0f Light" : tile_layer_971f9944a18614d7b4c22db37f5a6777,
+                },
+                overlays :  {
+                    "\ud83d\udfe2 Safe Zones" : feature_group_78aea5f58e29b2da7807353ee078b510,
+                    "\ud83d\uddfa\ufe0f Escape Route" : feature_group_9a3b282ce36558df9d7a760e427a97ac,
+                    "\ud83d\udccd Waypoints" : feature_group_60d7a63470515da37f0bb69eb41e658f,
+                },
+            };
+            let layer_control_0f53ea0f7971481a95bf722b4685c7a9 = L.control.layers(
+                layer_control_0f53ea0f7971481a95bf722b4685c7a9_layers.base_layers,
+                layer_control_0f53ea0f7971481a95bf722b4685c7a9_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_7706de0d186a1d72d359b6721ec8c0d4);
+
+        
+    
+            L.control.fullscreen(
+                {
+  "position": "topleft",
+  "title": "Full Screen",
+  "titleCancel": "Exit Full Screen",
+  "forceSeparateButton": false,
+}
+            ).addTo(map_7706de0d186a1d72d359b6721ec8c0d4);
+        
+    
+            var tile_layer_ec5037d13dd0fdf6ac333ab12fbb7546 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {"attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors", "detect_retina": false, "max_native_zoom": 19, "max_zoom": 19, "min_zoom": 0, "no_wrap": false, "opacity": 1, "subdomains": "abc", "tms": false}
+            );
+            var mini_map_f69e470c529605794c2ab2ecc6542f58 = new L.Control.MiniMap(
+                tile_layer_ec5037d13dd0fdf6ac333ab12fbb7546,
+                {
+  "position": "bottomright",
+  "width": 150,
+  "height": 150,
+  "collapsedWidth": 25,
+  "collapsedHeight": 25,
+  "zoomLevelOffset": -5,
+  "centerFixed": false,
+  "zoomAnimation": false,
+  "toggleDisplay": true,
+  "autoToggleDisplay": false,
+  "minimized": false,
+}
+            );
+            map_7706de0d186a1d72d359b6721ec8c0d4.addControl(mini_map_f69e470c529605794c2ab2ecc6542f58);
+        
+    
+            var mouse_position_9119b760f2d380c7124a44ceea7e621f = new L.Control.MousePosition(
+                {
+  "position": "bottomright",
+  "separator": " : ",
+  "emptyString": "Unavailable",
+  "lngFirst": false,
+  "numDigits": 5,
+  "prefix": "",
+}
+            );
+            mouse_position_9119b760f2d380c7124a44ceea7e621f.options["latFormatter"] =
+                undefined;
+            mouse_position_9119b760f2d380c7124a44ceea7e621f.options["lngFormatter"] =
+                undefined;
+            map_7706de0d186a1d72d359b6721ec8c0d4.addControl(mouse_position_9119b760f2d380c7124a44ceea7e621f);
+        
+</script>
+</html>

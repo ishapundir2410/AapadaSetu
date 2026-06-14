@@ -1,0 +1,124 @@
+{
+  "status": "success",
+  "disaster_type": "typhoon",
+  "risk_level": "High",
+  "origin": {
+    "lat": 13.0827,
+    "lon": 80.2707
+  },
+  "best_safe_zone": {
+    "name": "Safe Zone (12.68, 79.97)",
+    "lat": 12.6827,
+    "lon": 79.97070000000001,
+    "elevation_m": 105.0,
+    "distance_km": 55.1,
+    "type": "high_ground",
+    "safety_score": 11.0,
+    "tags": {}
+  },
+  "all_safe_zones": [
+    {
+      "name": "Safe Zone (12.68, 79.97)",
+      "lat": 12.6827,
+      "lon": 79.97070000000001,
+      "elevation_m": 105.0,
+      "distance_km": 55.1,
+      "type": "high_ground",
+      "safety_score": 11.0,
+      "tags": {}
+    },
+    {
+      "name": "Safe Zone (13.28, 79.77)",
+      "lat": 13.2827,
+      "lon": 79.7707,
+      "elevation_m": 134.0,
+      "distance_km": 58.52,
+      "type": "high_ground",
+      "safety_score": 11.0,
+      "tags": {}
+    },
+    {
+      "name": "Safe Zone (13.38, 79.87)",
+      "lat": 13.3827,
+      "lon": 79.8707,
+      "elevation_m": 180.0,
+      "distance_km": 54.66,
+      "type": "high_ground",
+      "safety_score": 11.0,
+      "tags": {}
+    },
+    {
+      "name": "Safe Zone (13.48, 79.77)",
+      "lat": 13.482700000000001,
+      "lon": 79.7707,
+      "elevation_m": 531.0,
+      "distance_km": 70.04,
+      "type": "high_ground",
+      "safety_score": 11.0,
+      "tags": {}
+    },
+    {
+      "name": "Safe Zone (13.58, 79.87)",
+      "lat": 13.5827,
+      "lon": 79.8707,
+      "elevation_m": 347.0,
+      "distance_km": 70.46,
+      "type": "high_ground",
+      "safety_score": 11.0,
+      "tags": {}
+    },
+    {
+      "name": "Safe Zone (13.58, 79.77)",
+      "lat": 13.5827,
+      "lon": 79.7707,
+      "elevation_m": 82.0,
+      "distance_km": 77.57,
+      "type": "high_ground",
+      "safety_score": 9.2,
+      "tags": {}
+    },
+    {
+      "name": "Safe Zone (12.98, 79.87)",
+      "lat": 12.982700000000001,
+      "lon": 79.8707,
+      "elevation_m": 80.0,
+      "distance_km": 44.74,
+      "type": "high_ground",
+      "safety_score": 9.0,
+      "tags": {}
+    },
+    {
+      "name": "Safe Zone (13.48, 79.87)",
+      "lat": 13.482700000000001,
+      "lon": 79.8707,
+      "elevation_m": 72.0,
+      "distance_km": 62.07,
+      "type": "high_ground",
+      "safety_score": 8.2,
+      "tags": {}
+    },
+    {
+      "name": "Safe Zone (12.88, 79.77)",
+      "lat": 12.882700000000002,
+      "lon": 79.7707,
+      "elevation_m": 71.0,
+      "distance_km": 58.56,
+      "type": "high_ground",
+      "safety_score": 8.1,
+      "tags": {}
+    },
+    {
+      "name": "Safe Zone (12.98, 79.77)",
+      "lat": 12.982700000000001,
+      "lon": 79.7707,
+      "elevation_m": 71.0,
+      "distance_km": 55.29,
+      "type": "high_ground",
+      "safety_score": 8.1,
+      "tags": {}
+    }
+  ],
+  "map_path": "D:\\JAVA\\projects\\project japan\\escape_route_output\\escape_route_typhoon_20260613_021812.html",
+  "estimated_drive_min": 55,
+  "estimated_walk_min": 661
+}

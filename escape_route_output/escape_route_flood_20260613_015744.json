@@ -1,0 +1,124 @@
+{
+  "status": "success",
+  "disaster_type": "flood",
+  "risk_level": "High",
+  "origin": {
+    "lat": 25.5941,
+    "lon": 85.1376
+  },
+  "best_safe_zone": {
+    "name": "Safe Zone (25.09, 84.64)",
+    "lat": 25.0941,
+    "lon": 84.6376,
+    "elevation_m": 81.0,
+    "distance_km": 74.94,
+    "type": "high_ground",
+    "safety_score": 9.1,
+    "tags": {}
+  },
+  "all_safe_zones": [
+    {
+      "name": "Safe Zone (25.09, 84.64)",
+      "lat": 25.0941,
+      "lon": 84.6376,
+      "elevation_m": 81.0,
+      "distance_km": 74.94,
+      "type": "high_ground",
+      "safety_score": 9.1,
+      "tags": {}
+    },
+    {
+      "name": "Safe Zone (25.49, 84.94)",
+      "lat": 25.4941,
+      "lon": 84.9376,
+      "elevation_m": 60.0,
+      "distance_km": 22.94,
+      "type": "high_ground",
+      "safety_score": 9.0,
+      "tags": {}
+    },
+    {
+      "name": "Safe Zone (25.19, 84.64)",
+      "lat": 25.194100000000002,
+      "lon": 84.6376,
+      "elevation_m": 79.0,
+      "distance_km": 67.09,
+      "type": "high_ground",
+      "safety_score": 8.9,
+      "tags": {}
+    },
+    {
+      "name": "Safe Zone (25.39, 84.94)",
+      "lat": 25.3941,
+      "lon": 84.9376,
+      "elevation_m": 59.0,
+      "distance_km": 29.96,
+      "type": "high_ground",
+      "safety_score": 8.9,
+      "tags": {}
+    },
+    {
+      "name": "Safe Zone (25.09, 84.84)",
+      "lat": 25.0941,
+      "lon": 84.83760000000001,
+      "elevation_m": 78.0,
+      "distance_km": 63.25,
+      "type": "high_ground",
+      "safety_score": 8.8,
+      "tags": {}
+    },
+    {
+      "name": "Safe Zone (25.39, 85.04)",
+      "lat": 25.3941,
+      "lon": 85.03760000000001,
+      "elevation_m": 58.0,
+      "distance_km": 24.4,
+      "type": "high_ground",
+      "safety_score": 8.8,
+      "tags": {}
+    },
+    {
+      "name": "Safe Zone (25.09, 84.94)",
+      "lat": 25.0941,
+      "lon": 84.9376,
+      "elevation_m": 77.0,
+      "distance_km": 59.12,
+      "type": "high_ground",
+      "safety_score": 8.7,
+      "tags": {}
+    },
+    {
+      "name": "Safe Zone (25.09, 85.04)",
+      "lat": 25.0941,
+      "lon": 85.03760000000001,
+      "elevation_m": 76.0,
+      "distance_km": 56.5,
+      "type": "high_ground",
+      "safety_score": 8.6,
+      "tags": {}
+    },
+    {
+      "name": "Safe Zone (25.09, 85.14)",
+      "lat": 25.0941,
+      "lon": 85.1376,
+      "elevation_m": 76.0,
+      "distance_km": 55.6,
+      "type": "high_ground",
+      "safety_score": 8.6,
+      "tags": {}
+    },
+    {
+      "name": "Safe Zone (25.29, 84.64)",
+      "lat": 25.2941,
+      "lon": 84.6376,
+      "elevation_m": 76.0,
+      "distance_km": 60.28,
+      "type": "high_ground",
+      "safety_score": 8.6,
+      "tags": {}
+    }
+  ],
+  "map_path": "D:\\JAVA\\projects\\project japan\\escape_route_output\\escape_route_flood_20260613_015744.html",
+  "estimated_drive_min": 74,
+  "estimated_walk_min": 899
+}
